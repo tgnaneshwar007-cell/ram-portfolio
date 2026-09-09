@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "dev": "npm --prefix ram-portfolio run dev",
+    "build": "npm --prefix ram-portfolio run build",
+    "preview": "npm --prefix ram-portfolio run preview",
+    "lint": "npm --prefix ram-portfolio run lint"
+  },
+  "dependencies": {
+    "framer-motion": "^13.2.0",
+    "lucide-react": "^1.43.0"
+  }
+}
