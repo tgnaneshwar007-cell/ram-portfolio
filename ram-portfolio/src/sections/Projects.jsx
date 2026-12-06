@@ -13,6 +13,10 @@ export function Projects({ onSelectProject }) {
       ? projects
       : projects.filter((p) => p.category === activeCategory);
 
+  const featuredProjects = filteredProjects.filter((p) => p.featured);
+  const additionalProjects = filteredProjects.filter((p) => !p.featured);
+  const showGrouped = featuredProjects.length > 0 && additionalProjects.length > 0;
+
   return (
     <section className="projects-section section-padding" id="projects" aria-label="Selected Projects">
       <div className="section-container">
@@ -48,17 +52,45 @@ export function Projects({ onSelectProject }) {
           })}
         </div>
 
-        {/* Projects Grid */}
-        <div className="projects-grid">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              onOpenModal={onSelectProject}
-            />
-          ))}
-        </div>
+        {/* Projects Grid — Featured & Additional */}
+        {showGrouped ? (
+          <>
+            <h3 className="modal-section-heading">FEATURED PROJECTS</h3>
+            <div className="projects-grid">
+              {featuredProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onOpenModal={onSelectProject}
+                />
+              ))}
+            </div>
+
+            <h3 className="modal-section-heading">ADDITIONAL PROJECTS</h3>
+            <div className="projects-grid">
+              {additionalProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onOpenModal={onSelectProject}
+                />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="projects-grid">
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                onOpenModal={onSelectProject}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Informational callout for future additions */}
         <motion.div

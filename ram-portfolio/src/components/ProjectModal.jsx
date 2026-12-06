@@ -51,6 +51,7 @@ export function ProjectModal({ project, onClose }) {
               <div className="modal-header-meta">
                 <span className="modal-category">{project.category}</span>
                 {project.featured && <span className="modal-badge-featured">FEATURED CASE STUDY</span>}
+                {project.status && <span className="modal-category">{project.status}</span>}
               </div>
               <button
                 type="button"
@@ -76,6 +77,17 @@ export function ProjectModal({ project, onClose }) {
               <div className="modal-section">
                 <p className="modal-overview-text">{project.description}</p>
               </div>
+
+              {/* Contribution (when established) */}
+              {project.contribution && (
+                <div className="modal-card modal-solution-card">
+                  <div className="modal-card-header">
+                    <CheckCircle2 size={18} className="modal-card-icon gold-icon" />
+                    <h4>MY CONTRIBUTION & ACHIEVEMENT</h4>
+                  </div>
+                  <p>{project.contribution}</p>
+                </div>
+              )}
 
               {/* The Problem */}
               <div className="modal-card modal-problem-card">
